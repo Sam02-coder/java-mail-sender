@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Email Verification</h1>
+
+    <form th:action="@{/send-otp}" th:object="${user}" method="post">
+
+        <div class="input-group">
+            <input type="text" th:field="*{name}" placeholder="Full Name">
+            <small class="error" th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}"></small>
+        </div>
+
+        <div class="input-group">
+            <input type="email" th:field="*{email}" placeholder="Email Address">
+            <small class="error" th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"></small>
+        </div>
+
+        <div class="input-group">
+            <select th:field="*{gender}">
+                <option value="">Select Gender</option>
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+            </select>
+            <small class="error" th:if="${#fields.hasErrors('gender')}"
+                   th:errors="*{gender}"></small>
+        </div>
+
+        <button class="btn">Send OTP</button>
+    </form>
+
+    <div class="footer-text">
+        OTP valid for 1 minute
+    </div>
+</div>
+
+</body>
+</html>

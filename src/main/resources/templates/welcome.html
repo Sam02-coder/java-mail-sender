@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Welcome</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<div class="card">
+		<h1>🎉 Welcome!</h1>
+
+		<p style="text-align: center; font-size: 15px; color: #444;">Your
+			email has been successfully verified.</p>
+		<p style="text-align: center;">
+			Verified Email: <strong th:text="${email}">example@mail.com</strong>
+		</p>
+
+
+		<hr style="margin: 20px 0;">
+
+		<div style="text-align: center;">
+			<p>What would you like to do next?</p>
+
+			<a href="/"
+				style="display: inline-block; margin-top: 10px; padding: 10px 20px; background: #4f46e5; color: #fff; border-radius: 6px; text-decoration: none;">
+				Go to Home </a>
+		</div>
+	</div>
+
+</body>
+</html>

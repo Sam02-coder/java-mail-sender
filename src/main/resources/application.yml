@@ -1,0 +1,22 @@
+server:
+  port: 80
+
+spring:
+  application:
+    name: email-sender
+
+  data:
+    redis:
+      url: redis://localhost:6379
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${USER_NAME}
+    password: ${PASS_WORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
