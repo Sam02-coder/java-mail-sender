@@ -2,21 +2,29 @@ server:
   port: 80
 
 spring:
-  application:
-    name: email-sender
-
-  data:
-    redis:
-      url: redis://localhost:6379
-
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ${USER_NAME}
-    password: ${PASS_WORD}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
           auth: true
           starttls:
             enable: true
+        debug: true   # 🔥 shows SMTP conversation
+
+logging:
+  level:
+    # Spring Mail abstraction
+    org.springframework.mail: DEBUG
+
+    # Mail auto-configuration
+    org.springframework.boot.autoconfigure.mail: DEBUG
+
+    # Actual SMTP / authentication / TLS
+    jakarta.mail: DEBUG
+
+    # OPTIONAL: only if you want controller errors
+    org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: WARN
